@@ -46,6 +46,9 @@ router.post("/login", async(req, res)=>{
         if(!userName && !emailId)
             throw new Error("userName and emailid at least one field is required");
 
+        if(!password)
+            throw new Error("Please enter the password");
+
         const UserExist = await user.findOne({
             $or:[{userName}, {emailId}]
         });
