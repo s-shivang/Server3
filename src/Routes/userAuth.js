@@ -43,41 +43,42 @@ router.post("/signup", async(req, res)=>{
 
 router.post("/login", async(req, res)=>{
     try {
-      const {userName, emailId , password}= req.body;
+        const {userName, emailId , password}= req.body;
 
-      if(!userName && !emailId)
-        throw new Error("userName and emailId atleast one field is reuired");
+        if(!userName && !emailId)
+            throw new Error("userName and emailId atleast one field is reuired");
 
-      if(!password)
-        throw new Error("password is reuired");
+        if(!password)
+            throw new Error("password is reuired");
 
-      const userFound = await user.findOne({
-        $or:[{userName}, {emailId}]
-      });
+        const userFound = await user.findOne({
+            $or:[{userName}, {emailId}]
+        });
 
-      if(!userFound)
-        throw new Error("User not found");
+        if(!userFound)
+            throw new Error("User not found");
 
-      const matchPassword = await bcrypt.comapre(password, userFound.password);
+        const matchPassword = await bcrypt.comapre(password, userFound.password);
 
-      if(!matchPassword)
-      throw new Error("Invalid Credential");
+        if(!matchPassword)
+        throw new Error("Invalid Credential");
 
-    const token = jwt.sign({id:userFound._id}, process.env.JWT_secret);
+        const token = jwt.sign({id:userFound._id}, process.env.JWT_secret);
 
-    res
-    .status(200)
-    .cookies("token", token)
-    .json({
-        msg:"User login successfully"
-    });
+        res
+        .status(200)
+        .cookies("token", token)
+        .json({
+            msg:"User login successfully"
+        });
        
-    } catch (error) {
+    } 
+    catch (error) {
         res.status(500).json({
             msg:"error.message"
         });    
     }
-})
+});
 
 
 
