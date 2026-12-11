@@ -39,6 +39,36 @@ router.post("/signup", async(req, res)=>{
 });
 
 
+router.post("/login", async(req, res)=>{
+    try {
+        const {userName, emailId, password} = req.body;
+
+        if(!userName && !emailId)
+            throw new Error("userName and emailid at least one field is required");
+
+        const UserExist = await user.findOne({
+            $or:[{userName}, {emailId}]
+        });
+
+        if(!userExist)
+            throw new Error("No user found");
+
+        const correctPassword = await bcrypt.compare(password, hashPassword);
+        
+        if(!correctPassword)
+            throw new Error("Invalid Credentials");
+
+        res.status(201).json({
+            msg:"USer loggin Successfully "
+        })
+        
+    } catch (error) {
+        res.status(500).json({
+            msg:error.message
+        })    
+    }
+})
+
 
 
 

@@ -7,7 +7,7 @@ const validator = require("validator");
 const userSchema = new mongoose.Schema({
     firstName:{
         type:String,
-        require:true,
+        required:true,
         trim:true,
         minLength:1,
         maxLength:20
@@ -15,7 +15,7 @@ const userSchema = new mongoose.Schema({
 
     lastName:{
          type:String,
-        require:true,
+        required:true,
         trim:true,
         minLength:1,
         maxLength:20
@@ -23,7 +23,7 @@ const userSchema = new mongoose.Schema({
 
     userName:{
          type:String,
-        require:true,
+        required:true,
         trim:true,
         minLength:5,
         maxLength:20
@@ -37,7 +37,6 @@ const userSchema = new mongoose.Schema({
             validator:(info)=>{
                 return validator.isEmail(info);
              }
-
         }
     }, 
 
@@ -50,7 +49,6 @@ const userSchema = new mongoose.Schema({
             "{VALUE} is not a strong password",
         ]
     }
-
 });
 
 
