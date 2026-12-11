@@ -1,4 +1,5 @@
 const mongoose = require("mongoose");
+const validator = require("validator");
 
 
 
@@ -53,6 +54,6 @@ const userSchema = new mongoose.Schema({
 });
 
 
-const USer = mongoose.model(User, userSchema);
+const user = mongoose.model("user", userSchema);
 
 module.exports={user};

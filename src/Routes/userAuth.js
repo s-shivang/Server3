@@ -1,8 +1,8 @@
 const express = require("express");
 const router = express.Router();
-const {User} = require("../Models/user.model");
+const {user} = require("../Models/userschema");
 const bcrypt = require("bcrypt");
-
+const validator = require("validator");
 
 
 router.post("/signup", async(req, res)=>{
@@ -11,15 +11,15 @@ router.post("/signup", async(req, res)=>{
         if(!firstName || !lastName || !userName || !emailId || !password)
              throw new Error("All fields are compulsory");
 
-        if(validator.isStrongPassword(password))
+        if(!validator.isStrongPassword(password))
             throw new Error("Please enter Strong password");
 
-        if(validator.isEmail(emailId))
+        if(!validator.isEmail(emailId))
             throw new Error("Please enter a valid emailId");
 
         const hashPassword = await bcrypt.hash(password, 10);
         
-        const userData = User.create({
+        const userData = await user.create({
             firstName,
             lastName,
             emailId,
