@@ -1,0 +1,58 @@
+const mongoose = require("mongoose");
+
+
+
+
+const userSchema = new mongoose.Schema({
+    firstName:{
+        type:String,
+        require:true,
+        trim:true,
+        minLength:1,
+        maxLength:20
+    },
+
+    lastName:{
+         type:String,
+        require:true,
+        trim:true,
+        minLength:1,
+        maxLength:20
+    },
+
+    userName:{
+         type:String,
+        require:true,
+        trim:true,
+        minLength:5,
+        maxLength:20
+
+    },
+
+    emailId:{
+        type:String,
+        validate:{
+            msg:"{VALUE} is not a valid emailId",
+            validator:(info)=>{
+                return validator.isEmail(info);
+             }
+
+        }
+    }, 
+
+    password:{
+        type:String,
+        validate:[
+            (info)=>{
+                return validator.isStrongPassword(info);
+            },
+            "{VALUE} is not a strong password",
+        ]
+    }
+
+});
+
+
+const USer = mongoose.model(User, userSchema);
+
+module.exports={user};
