@@ -3,6 +3,7 @@ const router = express.Router();
 const {user} = require("../Models/userschema");
 const bcrypt = require("bcrypt");
 const validator = require("validator");
+const jwt = require("jsonwebtoken");
 
 
 router.post("/signup", async(req, res)=>{
@@ -22,6 +23,7 @@ router.post("/signup", async(req, res)=>{
         const userData = await user.create({
             firstName,
             lastName,
+            userName,
             emailId,
             password:hashPassword
         });
@@ -33,7 +35,7 @@ router.post("/signup", async(req, res)=>{
     }
      catch (error) {
         res.status(400).json({
-            msg:error.message
+            msg:error.message + "hiiii"
         })    
     }
 });
@@ -41,34 +43,39 @@ router.post("/signup", async(req, res)=>{
 
 router.post("/login", async(req, res)=>{
     try {
-        const {userName, emailId, password} = req.body;
+      const {userName, emailId , password}= req.body;
 
-        if(!userName && !emailId)
-            throw new Error("userName and emailid at least one field is required");
+      if(!userName && !emailId)
+        throw new Error("userName and emailId atleast one field is reuired");
 
-        if(!password)
-            throw new Error("Please enter the password");
+      if(!password)
+        throw new Error("password is reuired");
 
-        const UserExist = await user.findOne({
-            $or:[{userName}, {emailId}]
-        });
+      const userFound = await user.findOne({
+        $or:[{userName}, {emailId}]
+      });
 
-        if(!userExist)
-            throw new Error("No user found");
+      if(!userFound)
+        throw new Error("User not found");
 
-        const correctPassword = await bcrypt.compare(password, hashPassword);
-        
-        if(!correctPassword)
-            throw new Error("Invalid Credentials");
+      const matchPassword = await bcrypt.comapre(password, userFound.password);
 
-        res.status(201).json({
-            msg:"USer loggin Successfully "
-        })
-        
+      if(!matchPassword)
+      throw new Error("Invalid Credential");
+
+    const token = jwt.sign({id:userFound._id}, process.env.JWT_secret);
+
+    res
+    .status(200)
+    .cookies("token", token)
+    .json({
+        msg:"User login successfully"
+    });
+       
     } catch (error) {
         res.status(500).json({
-            msg:error.message
-        })    
+            msg:"error.message"
+        });    
     }
 })
 

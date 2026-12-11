@@ -21,12 +21,19 @@ const userSchema = new mongoose.Schema({
         maxLength:20
     },
 
-    userName:{
-         type:String,
-        required:true,
-        trim:true,
-        minLength:5,
-        maxLength:20
+    // userName:{
+    //      type:String,
+    //     required:true,
+    //     trim:true,
+    //     minLength:5,
+    //     maxLength:20
+
+    // },
+
+    userName : {
+        type : String,
+        required : true,
+        trim : true
 
     },
 
