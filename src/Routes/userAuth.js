@@ -35,7 +35,7 @@ router.post("/signup", async(req, res)=>{
     }
      catch (error) {
         res.status(400).json({
-            msg:error.message + "hiiii"
+            msg:error.message
         })    
     }
 });
@@ -58,7 +58,7 @@ router.post("/login", async(req, res)=>{
         if(!userFound)
             throw new Error("User not found");
 
-        const matchPassword = await bcrypt.comapre(password, userFound.password);
+        const matchPassword = await bcrypt.compare(password, userFound.password);
 
         if(!matchPassword)
         throw new Error("Invalid Credential");
@@ -67,7 +67,7 @@ router.post("/login", async(req, res)=>{
 
         res
         .status(200)
-        .cookies("token", token)
+        .cookie("token", token)
         .json({
             msg:"User login successfully"
         });
